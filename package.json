@@ -1,0 +1,13 @@
+{
+  "name": "hancock",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --open",
+    "build": "astro build",
+    "preview": "astro preview --open"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

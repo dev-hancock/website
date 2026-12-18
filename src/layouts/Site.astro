@@ -1,0 +1,64 @@
+---
+import company from "../company.json";
+const { title, description, home = false } = Astro.props;
+const root = home ? "" : "./index.html";
+const links = ["Services", "Industries", "Approach", "About", "Contact"];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="./site.css" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="./favicon.svg" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <a class="brand" href={root + "#top"}>
+        Hancock<span>Software Solutions</span>
+      </a>
+      <nav aria-label="Main">
+        {links.map((label) => (
+          <a href={root + "#" + label.toLowerCase()}>
+            {label}
+            {label === "Contact" && (
+              <svg
+                width="0.9em"
+                height="0.9em"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 14 14 2M3 2h11v11"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  fill="none"
+                />
+              </svg>
+            )}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div>
+        © {new Date().getFullYear()} {company.name}
+        <br />
+        Registered in {company.jurisdiction} under company number{" "}
+        {company.number}.<br />
+        Registered office: {company.office}.
+      </div>
+      <a href="./privacy.html">Privacy and cookies</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

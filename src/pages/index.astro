@@ -1,0 +1,104 @@
+---
+import Site from "../layouts/Site.astro";
+import { Content as Intro, frontmatter as hero } from "../content/home.md";
+import { frontmatter as services } from "../content/services.md";
+import { frontmatter as industries } from "../content/industries.md";
+import { frontmatter as approach } from "../content/approach.md";
+import { Content as About, frontmatter as about } from "../content/about.md";
+import {
+  Content as Contact,
+  frontmatter as contact,
+} from "../content/contact.md";
+import company from "../company.json";
+const number = (index: number) => String(index + 1).padStart(2, "0");
+---
+
+<Site
+  home
+  title={hero.title}
+  description="Independent .NET software engineering, systems integration and architecture reviews for industrial automation, scientific instruments and enterprise applications."
+>
+  <section class="hero">
+    <div>
+      <div class="label">{hero.label}</div>
+      <h1>
+        {hero.headline}
+        <br />
+        {hero.line}
+        <br />
+        <em>{hero.accent}</em>
+      </h1>
+      <Intro />
+      <div class="actions">
+        <a class="button" href="#contact">
+          {hero.primary} ↗
+        </a>
+        <a class="under" href="#approach">
+          {hero.secondary} ↓
+        </a>
+      </div>
+    </div>
+    <div class="drawing" aria-hidden="true">
+      <img
+        src="./controller.webp"
+        alt=""
+        width="1254"
+        height="1254"
+        fetchpriority="high"
+      />
+      <span>+</span>
+      <span>+</span>
+      <span>+</span>
+      <span>+</span>
+    </div>
+  </section>
+  <section id="services">
+    <h2>{services.title}</h2>
+    <div class="columns">
+      {services.items.map((service, index) => (
+        <div>
+          <small>{number(index)}</small>
+          <h3>{service.name}</h3>
+          <p>{service.text}</p>
+          <div class="tech">{service.detail}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section id="industries" class="split">
+    <h2>{industries.title}</h2>
+    <div>
+      {industries.items.map((item, index) => (
+        <details open={index === 0}>
+          <summary>{item.name}</summary>
+          <p>{item.text}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section id="approach">
+    <h2>{approach.title}</h2>
+    <ol>
+      {approach.steps.map((step, index) => (
+        <li>
+          <small>{number(index)}</small>
+          <h3>{step.name}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section id="about" class="split">
+    <h2>{about.title}</h2>
+    <div>
+      <About />
+    </div>
+  </section>
+  <section id="contact">
+    <h2>{contact.title}</h2>
+    <Contact />
+    <a class="under" href={"mailto:" + company.email}>
+      {company.email} ↗
+    </a>
+  </section>
+</Site>

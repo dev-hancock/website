@@ -1,0 +1,17 @@
+---
+import Site from "../layouts/Site.astro";
+import { Content, frontmatter } from "../content/privacy.md";
+import company from "../company.json";
+---
+
+<Site
+  title={frontmatter.title + " | " + company.name}
+  description="How Hancock Software Solutions handles website visits and enquiries."
+>
+  <article>
+    <a href="./index.html">← Home</a>
+    <h1>{frontmatter.title}</h1>
+    <Content />
+    <a href={"mailto:" + company.email}>{company.email}</a>
+  </article>
+</Site>
